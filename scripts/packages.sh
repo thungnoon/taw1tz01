@@ -37,6 +37,7 @@ clone https://github.com/sbwml/luci-app-mosdns.git luci-app-mosdns -b v5
 # clone https://github.com/nikkinikki-org/OpenWrt-nikki.git luci-app-nikki -b main
 # clone https://github.com/nikkinikki-org/OpenWrt-momo.git luci-app-momo -b main
 # clone https://github.com/QiuSimons/luci-app-daed.git luci-app-daed -b master
+git clone --depth=1 https://github.com/kiddin9/openwrt-kwall.git package/openwrt-kwall
 
 clone https://github.com/sirpdboy/luci-app-partexp.git luci-app-partexp -b main
 clone https://github.com/sirpdboy/luci-app-poweroffdevice.git luci-app-poweroffdevice -b master
