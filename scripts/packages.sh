@@ -24,15 +24,18 @@ clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/
 mkdir -p package/small
 pushd package/small > /dev/null
 
+echo "src-git kwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main" >> feeds.conf.default
+echo "src-git kwall https://github.com/kiddin9/openwrt-kwall.git;main" >> feeds.conf.default
+
 # clone https://github.com/eamonxg/luci-theme-aurora.git luci-theme-aurora -b master
 # clone https://github.com/gaobin89/luci-app-timecontrol.git luci-app-timecontrol -b js
 # clone https://github.com/gdy666/luci-app-lucky.git luci-app-lucky -b main
 # smartdns
 # clone https://github.com/pymumu/luci-app-smartdns.git luci-app-smartdns -b master
 # clone https://github.com/VIKINGYFY/packages.git VIKINGYFY-packages -b main
-clone https://github.com/Openwrt-Passwall/openwrt-passwall.git luci-app-passwall -b main
+# clone https://github.com/Openwrt-Passwall/openwrt-passwall.git luci-app-passwall -b main
 # clone https://github.com/Openwrt-Passwall/openwrt-passwall2.git luci-app-passwall2 -b main
-clone https://github.com/sbwml/luci-app-mosdns.git luci-app-mosdns -b v5
+# clone https://github.com/sbwml/luci-app-mosdns.git luci-app-mosdns -b v5
 # clone https://github.com/muink/luci-app-netspeedtest.git luci-app-netspeedtest -b master
 # clone https://github.com/nikkinikki-org/OpenWrt-nikki.git luci-app-nikki -b main
 # clone https://github.com/nikkinikki-org/OpenWrt-momo.git luci-app-momo -b main
