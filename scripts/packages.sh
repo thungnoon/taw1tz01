@@ -38,6 +38,8 @@ pushd package/small > /dev/null
 # clone https://github.com/nikkinikki-org/OpenWrt-momo.git luci-app-momo -b main
 # clone https://github.com/QiuSimons/luci-app-daed.git luci-app-daed -b master
 
+git clone --depth=1 https://github.com/kiddin9/openwrt-kwall.git package/openwrt-kwall
+
 clone https://github.com/sirpdboy/luci-app-partexp.git luci-app-partexp -b main
 clone https://github.com/sirpdboy/luci-app-poweroffdevice.git luci-app-poweroffdevice -b master
 clone https://github.com/kenzok8/openwrt-honk.git luci-app-honk -b main
