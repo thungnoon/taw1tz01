@@ -17,6 +17,8 @@ rm -rf feeds/packages/net/mosdns
 rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
 rm -rf feeds/luci/applications/{luci-app-mosdns,luci-app-passwall,luci-app-smartdns}
 
+sed -i '$a src-git AspirantH https://github.com/AspirantH/openwrt-packages.git;main' feeds.conf.default
+
 echo "==> 克隆依赖插件"
 # passwall 的依赖包（xray-core / sing-box / hysteria / geoview ...）
 clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/pwpage
@@ -37,8 +39,6 @@ pushd package/small > /dev/null
 # clone https://github.com/nikkinikki-org/OpenWrt-nikki.git luci-app-nikki -b main
 # clone https://github.com/nikkinikki-org/OpenWrt-momo.git luci-app-momo -b main
 # clone https://github.com/QiuSimons/luci-app-daed.git luci-app-daed -b master
-
-git clone --depth=1 https://github.com/kiddin9/openwrt-kwall.git package/openwrt-kwall
 
 clone https://github.com/sirpdboy/luci-app-partexp.git luci-app-partexp -b main
 clone https://github.com/sirpdboy/luci-app-poweroffdevice.git luci-app-poweroffdevice -b master
