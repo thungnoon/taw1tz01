@@ -19,11 +19,7 @@ rm -rf feeds/luci/applications/{luci-app-mosdns,luci-app-passwall,luci-app-smart
 
 echo "==> 克隆依赖插件"
 # passwall 的依赖包（xray-core / sing-box / hysteria / geoview ...）
-# clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/pwpage
-
-# 克隆openwrt-kwall仓库（包含 luci-app-kwall 与精简定制版 sing-box-extended）
-clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/kwall-packages
-clone https://github.com/kiddin9/openwrt-kwall.git package/openwrt-kwall
+clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/pwpage
 
 mkdir -p package/small
 pushd package/small > /dev/null
