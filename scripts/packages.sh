@@ -24,9 +24,6 @@ clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/
 mkdir -p package/small
 pushd package/small > /dev/null
 
-echo "src-git kwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main" >> feeds.conf.default
-echo "src-git kwall https://github.com/kiddin9/openwrt-kwall.git;main" >> feeds.conf.default
-
 # clone https://github.com/eamonxg/luci-theme-aurora.git luci-theme-aurora -b master
 # clone https://github.com/gaobin89/luci-app-timecontrol.git luci-app-timecontrol -b js
 # clone https://github.com/gdy666/luci-app-lucky.git luci-app-lucky -b main
