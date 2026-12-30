@@ -24,6 +24,37 @@ clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/
 # KWall（luci-app-kwall + sing-box-extended）；chinadns-ng / tcping 等依赖由上面的 pwpage 提供
 clone https://github.com/kiddin9/openwrt-kwall.git package/openwrt-kwall
 
+# sing-box-extended 的 PKG_VERSION 形如 1.14.10-extended-2.7.6，immortalwrt 25.12
+# 的 apk 打包不接受这种版本号（apk mkpkg: package version is invalid），
+# 编译本身能过、死在打包。把上游完整版本号挪到 PKG_UPSTREAM_VERSION 供
+# 下载/解压/注入版本用，PKG_VERSION 只留数字部分给 apk。
+python3 - <<'PYEOF'
+import pathlib, re
+mk = pathlib.Path("package/openwrt-kwall/sing-box-extended/Makefile")
+text = mk.read_text()
+upstream = re.search(r"^PKG_VERSION:=(.+)$", text, re.M).group(1).strip()
+apk_version = re.match(r"^[0-9]+(?:\.[0-9]+)*", upstream).group(0)
+if upstream != apk_version:
+    text = text.replace(
+        f"PKG_VERSION:={upstream}",
+        f"PKG_UPSTREAM_VERSION:={upstream}\nPKG_VERSION:={apk_version}",
+        1,
+    )
+    for key in ("PKG_SOURCE", "PKG_SOURCE_URL", "PKG_BUILD_DIR"):
+        text = re.sub(
+            rf"^({key}:=.*)\$\(PKG_VERSION\)",
+            rf"\1$(PKG_UPSTREAM_VERSION)",
+            text,
+            flags=re.M,
+        )
+    text = text.replace(
+        "constant.Version=$(PKG_VERSION)",
+        "constant.Version=$(PKG_UPSTREAM_VERSION)",
+    )
+    mk.write_text(text)
+    print(f"==> sing-box-extended 版本号已适配 apk: {upstream} -> {apk_version}")
+PYEOF
+
 mkdir -p package/small
 pushd package/small > /dev/null
 
