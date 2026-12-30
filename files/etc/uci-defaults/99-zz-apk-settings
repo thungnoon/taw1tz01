@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# apk 默认设置（immortalwrt 25.12）
+#
+# 1. distfeeds.list 里的 video 源在镜像站上没有对应目录，
+#    LuCI「系统 -> 软件包」更新列表时会对它报错，删掉这一行。
+# 2. allow-untrusted：允许安装未签名的外部 .apk 包，
+#    免得每次刷机后都要手动执行 echo allow-untrusted > /etc/apk/config。
+#
+# 本脚本由 uci-defaults 在首次启动时执行（排在 default-settings
+# 改镜像地址之后），重复执行无副作用。
+
+DISTFEEDS="/etc/apk/repositories.d/distfeeds.list"
+if [ -f "$DISTFEEDS" ]; then
+	sed -i '\|/video/packages\.adb$|d' "$DISTFEEDS"
+fi
+
+mkdir -p /etc/apk
+if ! grep -qx "allow-untrusted" /etc/apk/config 2>/dev/null; then
+	echo "allow-untrusted" >> /etc/apk/config
+fi
+
+exit 0
