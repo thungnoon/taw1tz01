@@ -21,6 +21,9 @@ echo "==> 克隆依赖插件"
 # passwall 的依赖包（xray-core / sing-box / hysteria / geoview ...）
 clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git package/pwpage
 
+# KWall（luci-app-kwall + sing-box-extended）；chinadns-ng / tcping 等依赖由上面的 pwpage 提供
+clone https://github.com/kiddin9/openwrt-kwall.git package/openwrt-kwall
+
 mkdir -p package/small
 pushd package/small > /dev/null
 
