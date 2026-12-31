@@ -141,6 +141,9 @@ CONFIG_PACKAGE_kmod-sound-hda-intel=y
 ### nft queue
 CONFIG_PACKAGE_kmod-nft-queue=y
 
-## btf
-CONFIG_PACKAGE_vmlinux-btf=n
-CONFIG_DEBUG_INFO_BTF=y
+## btf（honk 等 CO-RE eBPF 需要内核 BTF /sys/kernel/btf/vmlinux）
+## 自编译默认不开：KERNEL_DEBUG_INFO_BTF 默认只对 BUILDBOT 开，
+## 且依赖 !KERNEL_DEBUG_INFO_REDUCED，而 REDUCED 自编译默认开，必须显式关掉
+CONFIG_KERNEL_DEBUG_INFO=y
+# CONFIG_KERNEL_DEBUG_INFO_REDUCED is not set
+CONFIG_KERNEL_DEBUG_INFO_BTF=y
